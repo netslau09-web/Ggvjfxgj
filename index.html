@@ -1,1 +1,226 @@
-&lt;!DOCTYPE html&gt;<br/>&lt;html lang=&quot;en&quot;&gt;<br/>&lt;head&gt;<br/>&lt;meta charset=&quot;UTF-8&quot;&gt;<br/>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;<br/>&lt;title&gt;Nurse Cath 💉💘&lt;/title&gt;<div></div>&lt;style&gt;<br/>body {<br/>    margin: 0;<br/>    overflow: hidden;<br/>    font-family: &#39;Comic Sans MS&#39;, cursive;<br/>    background: linear-gradient(135deg, #ff9a9e, #fad0c4);<br/>    text-align: center;<br/>    color: white;<br/>    transition: background 1s ease;<br/>}<div></div>.container {<br/>    padding-top: 60px;<br/>    position: relative;<br/>    z-index: 2;<br/>}<div></div>h1 { font-size: 2.5em; }<br/>h2 { margin-top: 40px; }<div></div>#typing {<br/>    min-height: 60px;<br/>    font-weight: bold;<br/>    padding: 0 20px;<br/>}<div></div>.counter {<br/>    margin-top: 15px;<br/>    font-size: 1.1em;<br/>}<div></div>.btn {<br/>    padding: 15px 30px;<br/>    font-size: 1.1em;<br/>    border: none;<br/>    border-radius: 30px;<br/>    cursor: pointer;<br/>    margin: 15px;<br/>    transition: 0.3s;<br/>}<div></div>.yes {<br/>    background: white;<br/>    color: #ff4b7d;<br/>}<div></div>.yes:hover {<br/>    background: #ffe6ec;<br/>}<div></div>.no {<br/>    background: #ff4b7d;<br/>    color: white;<br/>    position: absolute;<br/>}<div></div>.music-btn {<br/>    position: fixed;<br/>    top: 15px;<br/>    right: 15px;<br/>    background: rgba(255,255,255,0.2);<br/>    border-radius: 20px;<br/>    padding: 8px 15px;<br/>    cursor: pointer;<br/>    backdrop-filter: blur(5px);<br/>}<div></div>.heart {<br/>    position: fixed;<br/>    animation: float 6s linear infinite;<br/>}<div></div>@keyframes float {<br/>    0% { transform: translateY(100vh) scale(0.5); opacity: 1; }<br/>    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }<br/>}<div></div>.fade-in {<br/>    animation: fadeIn 1s ease-in forwards;<br/>}<div></div>@keyframes fadeIn {<br/>    from {opacity:0;}<br/>    to {opacity:1;}<br/>}<br/>&lt;/style&gt;<br/>&lt;/head&gt;<div></div>&lt;body&gt;<div></div>&lt;audio id=&quot;bgMusic&quot; loop&gt;<br/>&lt;source src=&quot;https://cdn.pixabay.com/download/audio/2022/03/15/audio_9b5a0d6f6b.mp3&quot; type=&quot;audio/mpeg&quot;&gt;<br/>&lt;/audio&gt;<div></div>&lt;div class=&quot;music-btn&quot; onclick=&quot;toggleMusic()&quot;&gt;🎵 Play Music&lt;/div&gt;<div></div>&lt;div class=&quot;container&quot;&gt;<br/>    &lt;h1&gt;Nurse Cath 💉💘&lt;/h1&gt;<br/>    &lt;div id=&quot;typing&quot;&gt;&lt;/div&gt;<br/>    &lt;div class=&quot;counter&quot; id=&quot;counter&quot;&gt;&lt;/div&gt;<div></div>    &lt;h2&gt;Will you be my Valentine? 💕&lt;/h2&gt;<div></div>    &lt;button class=&quot;btn yes&quot; onclick=&quot;sayYes()&quot;&gt;Yes, obviously 💖&lt;/button&gt;<br/>    &lt;button class=&quot;btn no&quot; id=&quot;noBtn&quot;&gt;No 😅&lt;/button&gt;<div></div>    &lt;br&gt;<br/>    &lt;button class=&quot;btn&quot; onclick=&quot;secretMessage()&quot;&gt;Open Secret 💌&lt;/button&gt;<br/>&lt;/div&gt;<div></div>&lt;script&gt;<div></div>// Typing effect<br/>const text = &quot;Since August 24, when we met on OmeTV... we&#39;ve talked every single day. I think it&#39;s medically confirmed — I&#39;m diagnosed with missing you 🥺&quot;;<br/>let i = 0;<br/>function typeWriter() {<br/>    if (i &lt; text.length) {<br/>        document.getElementById(&quot;typing&quot;).innerHTML += text.charAt(i);<br/>        i++;<br/>        setTimeout(typeWriter, 40);<br/>    }<br/>}<br/>typeWriter();<div></div>// Counter<br/>const startDate = new Date(&quot;2025-08-24T00:00:00&quot;);<div></div>function updateCounter() {<br/>    const now = new Date();<br/>    const diff = now - startDate;<br/>    const days = Math.floor(diff / (1000*60*60*24));<br/>    const hours = Math.floor(diff / (1000*60*60)) % 24;<br/>    const minutes = Math.floor(diff / (1000*60)) % 60;<div></div>    document.getElementById(&quot;counter&quot;).innerHTML =<br/>        &quot;We&#39;ve been talking for 💖 &quot; + days + &quot; days, &quot; + hours + &quot; hours, and &quot; + minutes + &quot; minutes.&quot;;<br/>}<br/>setInterval(updateCounter, 1000);<br/>updateCounter();<div></div>// Floating hearts<br/>function createHeart() {<br/>    const heart = document.createElement(&quot;div&quot;);<br/>    heart.className = &quot;heart&quot;;<br/>    heart.innerHTML = &quot;💖&quot;;<br/>    heart.style.left = Math.random() * 100 + &quot;vw&quot;;<br/>    heart.style.fontSize = Math.random() * 20 + 15 + &quot;px&quot;;<br/>    document.body.appendChild(heart);<div></div>    setTimeout(() =&gt; heart.remove(), 6000);<br/>}<br/>setInterval(createHeart, 400);<div></div>// Runaway button<br/>const noBtn = document.getElementById(&quot;noBtn&quot;);<div></div>function moveButton() {<br/>    const btnWidth = noBtn.offsetWidth;<br/>    const btnHeight = noBtn.offsetHeight;<br/>    const x = Math.random() * (window.innerWidth - btnWidth);<br/>    const y = Math.random() * (window.innerHeight - btnHeight);<br/>    noBtn.style.left = x + &quot;px&quot;;<br/>    noBtn.style.top = y + &quot;px&quot;;<br/>}<div></div>noBtn.addEventListener(&quot;mouseover&quot;, moveButton);<br/>noBtn.addEventListener(&quot;touchstart&quot;, moveButton);<div></div>// Yes magic<br/>function sayYes() {<br/>    document.body.style.background = &quot;linear-gradient(135deg,#ff4b7d,#ff758c)&quot;;<br/>    document.body.innerHTML = `<br/>    &lt;div class=&quot;fade-in&quot; style=&quot;padding-top:150px;&quot;&gt;<br/>        &lt;h1&gt;YAAAAAYYYY 💕💉&lt;/h1&gt;<br/>        &lt;p&gt;Best diagnosis ever.&lt;/p&gt;<br/>        &lt;p&gt;You just made my entire year better.&lt;/p&gt;<br/>        &lt;div style=&quot;font-size:4em;&quot;&gt;💖💖💖💖💖&lt;/div&gt;<br/>    &lt;/div&gt;`;<br/>    launchConfetti();<br/>}<div></div>// Confetti<br/>function launchConfetti() {<br/>    for(let i=0;i&lt;100;i++){<br/>        const conf = document.createElement(&quot;div&quot;);<br/>        conf.innerHTML = &quot;💖&quot;;<br/>        conf.style.position = &quot;fixed&quot;;<br/>        conf.style.left = Math.random()*100+&quot;vw&quot;;<br/>        conf.style.top = &quot;-20px&quot;;<br/>        conf.style.fontSize = Math.random()*20+10+&quot;px&quot;;<br/>        conf.style.animation = &quot;float 4s linear forwards&quot;;<br/>        document.body.appendChild(conf);<br/>        setTimeout(()=&gt;conf.remove(),4000);<br/>    }<br/>}<div></div>// Secret letter<br/>function secretMessage(){<br/>    alert(&quot;You deserve effort, intention, and something real. Not just today — but every day. 💌&quot;);<br/>}<div></div>// Music control<br/>const music = document.getElementById(&quot;bgMusic&quot;);<br/>let playing = false;<div></div>function toggleMusic(){<br/>    if(!playing){<br/>        music.play();<br/>        document.querySelector(&quot;.music-btn&quot;).innerText=&quot;🔇 Pause Music&quot;;<br/>    } else {<br/>        music.pause();<br/>        document.querySelector(&quot;.music-btn&quot;).innerText=&quot;🎵 Play Music&quot;;<br/>    }<br/>    playing=!playing;<br/>}<br/>&lt;/script&gt;<div></div>&lt;/body&gt;<br/>&lt;/html&gt;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nurse Cath ðŸ’‰ðŸ’˜</title>
+
+<style>
+body {
+margin: 0;
+overflow: hidden;
+font-family: 'Comic Sans MS', cursive;
+background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+text-align: center;
+color: white;
+transition: background 1s ease;
+}
+
+.container {
+padding-top: 60px;
+position: relative;
+z-index: 2;
+}
+
+h1 { font-size: 2.5em; }
+h2 { margin-top: 40px; }
+
+#typing {
+min-height: 60px;
+font-weight: bold;
+padding: 0 20px;
+}
+
+.counter {
+margin-top: 15px;
+font-size: 1.1em;
+}
+
+.btn {
+padding: 15px 30px;
+font-size: 1.1em;
+border: none;
+border-radius: 30px;
+cursor: pointer;
+margin: 15px;
+transition: 0.3s;
+}
+
+.yes {
+background: white;
+color: #ff4b7d;
+}
+
+.yes:hover {
+background: #ffe6ec;
+}
+
+.no {
+background: #ff4b7d;
+color: white;
+position: absolute;
+}
+
+.music-btn {
+position: fixed;
+top: 15px;
+right: 15px;
+background: rgba(255,255,255,0.2);
+border-radius: 20px;
+padding: 8px 15px;
+cursor: pointer;
+backdrop-filter: blur(5px);
+}
+
+.heart {
+position: fixed;
+animation: float 6s linear infinite;
+}
+
+@keyframes float {
+0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+.fade-in {
+animation: fadeIn 1s ease-in forwards;
+}
+
+@keyframes fadeIn {
+from {opacity:0;}
+to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9b5a0d6f6b.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-btn" onclick="toggleMusic()">ðŸŽµ Play Music</div>
+
+<div class="container">
+<h1>Nurse Cath ðŸ’‰ðŸ’˜</h1>
+<div id="typing"></div>
+<div class="counter" id="counter"></div>
+
+<h2>Will you be my Valentine? ðŸ’•</h2>
+
+<button class="btn yes" onclick="sayYes()">Yes, obviously ðŸ’–</button>
+<button class="btn no" id="noBtn">No ðŸ˜…</button>
+
+<br>
+<button class="btn" onclick="secretMessage()">Open Secret ðŸ’Œ</button>
+</div>
+
+<script>
+
+// Typing effect
+const text = "Since August 24, when we met on OmeTV... we've talked every single day. I think it's medically confirmed â€” I'm diagnosed with missing you ðŸ¥º";
+let i = 0;
+function typeWriter() {
+if (i < text.length) {
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(typeWriter, 40);
+}
+}
+typeWriter();
+
+// Counter
+const startDate = new Date("2025-08-24T00:00:00");
+
+function updateCounter() {
+const now = new Date();
+const diff = now - startDate;
+const days = Math.floor(diff / (1000*60*60*24));
+const hours = Math.floor(diff / (1000*60*60)) % 24;
+const minutes = Math.floor(diff / (1000*60)) % 60;
+
+document.getElementById("counter").innerHTML =
+"We've been talking for ðŸ’– " + days + " days, " + hours + " hours, and " + minutes + " minutes.";
+}
+setInterval(updateCounter, 1000);
+updateCounter();
+
+// Floating hearts
+function createHeart() {
+const heart = document.createElement("div");
+heart.className = "heart";
+heart.innerHTML = "ðŸ’–";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.fontSize = Math.random() * 20 + 15 + "px";
+document.body.appendChild(heart);
+
+setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 400);
+
+// Runaway button
+const noBtn = document.getElementById("noBtn");
+
+function moveButton() {
+const btnWidth = noBtn.offsetWidth;
+const btnHeight = noBtn.offsetHeight;
+const x = Math.random() * (window.innerWidth - btnWidth);
+const y = Math.random() * (window.innerHeight - btnHeight);
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+// Yes magic
+function sayYes() {
+document.body.style.background = "linear-gradient(135deg,#ff4b7d,#ff758c)";
+document.body.innerHTML = `
+<div class="fade-in" style="padding-top:150px;">
+<h1>YAAAAAYYYY ðŸ’•ðŸ’‰</h1>
+<p>Best diagnosis ever.</p>
+<p>You just made my entire year better.</p>
+<div style="font-size:4em;">ðŸ’–ðŸ’–ðŸ’–ðŸ’–ðŸ’–</div>
+</div>`;
+launchConfetti();
+}
+
+// Confetti
+function launchConfetti() {
+for(let i=0;i<100;i++){
+const conf = document.createElement("div");
+conf.innerHTML = "ðŸ’–";
+conf.style.position = "fixed";
+conf.style.left = Math.random()*100+"vw";
+conf.style.top = "-20px";
+conf.style.fontSize = Math.random()*20+10+"px";
+conf.style.animation = "float 4s linear forwards";
+document.body.appendChild(conf);
+setTimeout(()=>conf.remove(),4000);
+}
+}
+
+// Secret letter
+function secretMessage(){
+alert("You deserve effort, intention, and something real. Not just today â€” but every day. ðŸ’Œ");
+}
+
+// Music control
+const music = document.getElementById("bgMusic");
+let playing = false;
+
+function toggleMusic(){
+if(!playing){
+music.play();
+document.querySelector(".music-btn").innerText="ðŸ”‡ Pause Music";
+} else {
+music.pause();
+document.querySelector(".music-btn").innerText="ðŸŽµ Play Music";
+}
+playing=!playing;
+}
+</script>
+
+</body>
+</html>
